@@ -1,6 +1,6 @@
-# HoloCockpit-3D: Commercial C-ABI SDK for Volumetric Mid-Air Touch, 3D Hand Kinematics & Agentic AI Cockpits
+# HoloCockpit-3D: Deterministic C-ABI Engine for Volumetric Mid-Air Touch, 3D Hand Kinematics & Agentic AI Cockpits
 
-**HoloCockpit-3D** is a deterministic, zero-dependency **Pure C++17 Commercial SDK** (`libholocockpit`) engineered for next-generation autonomous vehicle cockpits and embedded automotive ECUs. Designed with **ISO 26262 safety watchdogs**, a **64-byte cache-isolated lock-free SPSC ring buffer**, and a universal **C-ABI (`extern "C"`)** interface, it projects an interactive 3D volumetric holographic console above the center stack—enabling **mid-air finger touch**, **pinch-to-zoom spatial navigation**, **critically damped spring-damper physics**, and **multimodal Agentic AI intent fusion** with perception pipelines ([SpatioFuse-3D](https://github.com) & [OptoCalib-Lab](https://github.com)).
+**HoloCockpit-3D** is a deterministic, zero-dependency **Pure C++17 C-ABI Spatial Engine** (`libholocockpit`) engineered for next-generation autonomous vehicle cockpits and embedded automotive ECUs. Designed with **ISO 26262 safety watchdogs**, a **64-byte cache-isolated lock-free SPSC ring buffer**, and a universal **C-ABI (`extern "C"`)** interface, it projects an interactive 3D volumetric holographic console above the center stack—enabling **mid-air finger touch**, **pinch-to-zoom spatial navigation**, **critically damped spring-damper physics**, and **multimodal Agentic AI intent fusion** with perception pipelines ([SpatioFuse-3D](https://github.com) & [OptoCalib-Lab](https://github.com)).
 
 ---
 
@@ -11,7 +11,7 @@
 
 ---
 
-## Commercial SDK Architecture & Mathematical Foundations
+## C-ABI Spatial Engine Architecture & Mathematical Foundations
 
 ### 1. Universal C-ABI & ISO 26262 Safety Watchdog (`include/holocockpit/sdk/`)
 * **Language-Agnostic Shared Library (`libholocockpit`):** Clean `extern "C"` ABI (`holocockpit_c_api.h`) allowing seamless integration into Rust, Python, C#, ROS 2, and automotive SOME/IP or CAN-Bus middleware without exposing internal C++ templates.
