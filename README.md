@@ -1,6 +1,6 @@
 # HoloCockpit-3D: Volumetric Mid-Air Touch, 3D Hand Kinematics & Agentic AI Cockpit Engine
 
-**HoloCockpit-3D** is an ultra-low-latency, deterministic **Pure C++17** spatial computing and Human-Machine Interface (HMI) engine designed for next-generation autonomous vehicle cockpits. Built completely from scratch with **zero external runtime dependencies**, it projects an interactive 3D volumetric holographic console above the center stack—eliminating windshield distraction while enabling **mid-air finger touch**, **pinch-to-zoom spatial navigation**, **critically damped spring-damper physics**, and **multimodal Agentic AI intent fusion** with perception pipelines ([SpatioFuse-3D](https://github.com) & [OptoCalib-Lab](https://github.com)).
+**HoloCockpit-3D** is an ultra-low-latency, deterministic **Pure C++17** spatial computing and Human-Machine Interface (HMI) engine designed for next-generation autonomous vehicle cockpits. Built completely from scratch with **zero external runtime dependencies**, it projects an interactive 3D volumetric holographic console above the center stack—eliminating windshield distraction while enabling **mid-air finger touch**, **pinch-to-zoom spatial navigation**, **critically damped spring-damper physics**, and **multimodal Agentic AI intent fusion** with perception pipelines ([SpatioFuse-3D](https://github.com/b-dlmnnn/spatiofuse-3d) & [OptoCalib-Lab](https://github.com/b-dlmnnn/optocalib)).
 
 ---
 
