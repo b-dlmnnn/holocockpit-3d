@@ -44,3 +44,10 @@ docker build -t holocockpit-3d . && docker run --rm holocockpit-3d
 * **Lock-Free SPSC Telemetry Pipeline (`include/holocockpit/core/spsc_ring_buffer.hpp`):** Wait-free single-producer single-consumer queue aligned to 64-byte cache lines (`alignas(64)`) to prevent false sharing between sensor threads and the 3D render loop.
 * **Speed-Adaptive One-Euro Filter (`include/holocockpit/kinematics/one_euro_filter.hpp`):** Dynamically balances low-speed tremor suppression and high-speed responsiveness for 3D pinch, swipe, and depth-push gestures.
 * **3D Perspective & Depth-Encoded HUD Renderer (`include/holocockpit/render/hologram_renderer.hpp`):** Projects 3D spatial vectors, geodesic telemetry rings, and interactive touch nodes onto a 2D viewport without OpenGL, Vulkan, or external GUI dependencies.
+
+---
+
+## Additional Visual Output
+
+### Pure C++17 Software-Rendered HDR Geodesic Hologram
+![HoloCockpit-3D HDR Hologram Preview](assets/hologram_preview.png)
