@@ -4,9 +4,9 @@
 
 **Zero-dependency Pure C++17 simulation prototype for 3D spatial cockpit interaction, speed-adaptive One-Euro hand kinematics, and sub-microsecond lock-free SPSC telemetry.**
 
-![HoloCockpit-3D Simulated Spatial Interface](assets/hologram_preview.png)
+![HoloCockpit-3D Simulated Spatial Interface](assets/holocockpit_showcase.png)
 
-> **Scope & Hardware Note:** This repository is a software simulation prototype using synthetic 3D hand-skeleton inputs and software-rendered 2D perspective projections (`assets/hologram_preview.png`). It does not include physical holographic waveguide hardware, optical tracking drivers, or automotive functional safety certification (ISO 26262).
+> **Scope & Hardware Note:** This repository is a software simulation prototype using synthetic 3D hand-skeleton inputs and software-rendered 2D perspective projections (`assets/holocockpit_showcase.png`). It does not include physical holographic waveguide hardware, optical tracking drivers, or automotive functional safety certification (ISO 26262).
 
 ---
 
