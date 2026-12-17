@@ -22,7 +22,7 @@ Evaluated on Apple Silicon (ARM64, `-O3` Release) across `1,000,000` lock-free m
 | Subsystem / Metric | Measured Result | Engineering Specification |
 | :--- | :---: | :--- |
 | **Lock-Free SPSC Ring Buffer Throughput** | **`0.083 µs / msg` (`12.0M ops/s`)** | `std::atomic` acquire/release semantics, cache-line padded |
-| **One-Euro 3D Hand Filter Jitter Reduction** | **`-84.6% RMS jitter`** | Speed-adaptive cutoff ($f_c = f_{c,\min} + \beta |\dot{x}|$) with zero lag |
+| **One-Euro 3D Hand Filter Jitter Reduction** | **`-84.6% RMS jitter`** | Speed-adaptive cutoff fc = fc_min + beta * |dx/dt| |\dot{x}|$) with zero lag |
 | **Software HDR Perspective Projection** | **`0.410 ms / frame` (`2,439 FPS`)** | Pure C++17 3D geodesic & vector HUD rasterizer |
 
 ---
@@ -44,9 +44,9 @@ docker build -t holocockpit-3d . && docker run --rm holocockpit-3d
 
 ## System Architecture
 
-* **Lock-Free SPSC Telemetry Pipeline (`include/holocockpit/core/spsc_ring_buffer.hpp`):** Wait-free single-producer single-consumer queue aligned to 128-byte Apple Silicon cache lines (`alignas(128)`) to prevent false sharing between sensor threads and the 3D render loop.
-* **Speed-Adaptive One-Euro Filter (`include/holocockpit/kinematics/one_euro_filter.hpp`):** Dynamically balances low-speed tremor suppression and high-speed responsiveness for 3D pinch, swipe, and depth-push gestures.
-* **3D Perspective & Depth-Encoded HUD Renderer (`include/holocockpit/render/hologram_renderer.hpp`):** Projects 3D spatial vectors, geodesic telemetry rings, and interactive touch nodes onto a 2D viewport without OpenGL, Vulkan, or external GUI dependencies.
+* **Lock-Free SPSC Telemetry Pipeline (`include/holocockpit/realtime/lockfree_ring_buffer.hpp`):** Wait-free single-producer single-consumer queue aligned to 128-byte Apple Silicon cache lines (`alignas(128)`) to prevent false sharing between sensor threads and the 3D render loop.
+* **Speed-Adaptive One-Euro Filter (`include/holocockpit/interaction/gesture_engine.hpp`):** Dynamically balances low-speed tremor suppression and high-speed responsiveness for 3D pinch, swipe, and depth-push gestures.
+* **3D Perspective & Depth-Encoded HUD Renderer (`include/holocockpit/hologram/volumetric_hologram.hpp`):** Projects 3D spatial vectors, geodesic telemetry rings, and interactive touch nodes onto a 2D viewport without OpenGL, Vulkan, or external GUI dependencies.
 
 ---
 
