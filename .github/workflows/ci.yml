@@ -1,0 +1,21 @@
+name: C++17 Build, CTest & ThreadSanitizer
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-verify:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure & Build (Release)
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+      - name: Run Unit & Concurrency Tests (CTest)
+        run: ctest --test-dir build --output-on-failure
+      - name: Run ThreadSanitizer SPSC Stress Test
+        run: |
+          clang++ -std=c++17 -O2 -g -fsanitize=thread -pthread -Iinclude tests/test_spsc_concurrency.cpp -o build/test_spsc_tsan
+          ./build/test_spsc_tsan

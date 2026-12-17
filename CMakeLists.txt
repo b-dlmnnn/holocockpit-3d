@@ -29,3 +29,7 @@ add_executable(holocockpit_render apps/render_hologram_preview.cpp)
 enable_testing()
 add_executable(holocockpit_tests tests/test_holocockpit.cpp)
 add_test(NAME SpatialAndHmiTests COMMAND holocockpit_tests)
+
+add_executable(cacheline_benchmark apps/cacheline_benchmark.cpp)
+add_executable(test_spsc_concurrency tests/test_spsc_concurrency.cpp)
+add_test(NAME SpscConcurrencyTest COMMAND test_spsc_concurrency)

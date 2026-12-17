@@ -1,5 +1,8 @@
 # HoloCockpit-3D
 
+[![CI](https://github.com/b-dlmnnn/holocockpit-3d/actions/workflows/ci.yml/badge.svg)](https://github.com/b-dlmnnn/holocockpit-3d/actions) 📄 **[Read Engineering Evidence & TSan Report](EVIDENCE.md)**
+
+
 <img src="assets/badges.png" height="22" alt="Build Badges">
 
 **Zero-dependency Pure C++17 simulation prototype for 3D spatial cockpit interaction, speed-adaptive One-Euro hand kinematics, and sub-microsecond lock-free SPSC telemetry.**
@@ -28,7 +31,7 @@ Evaluated on Apple Silicon (ARM64, `-O3` Release) across `1,000,000` lock-free m
 
 ### Native CMake Build & Test Suite
 ```bash
-git clone https://github.com && cd holocockpit-3d
+git clone https://github.com/b-dlmnnn/holocockpit-3d.git && cd holocockpit-3d
 cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j4 && ctest --test-dir build -V && ./build/holocockpit_demo
 ```
 
@@ -41,7 +44,7 @@ docker build -t holocockpit-3d . && docker run --rm holocockpit-3d
 
 ## System Architecture
 
-* **Lock-Free SPSC Telemetry Pipeline (`include/holocockpit/core/spsc_ring_buffer.hpp`):** Wait-free single-producer single-consumer queue aligned to 64-byte cache lines (`alignas(64)`) to prevent false sharing between sensor threads and the 3D render loop.
+* **Lock-Free SPSC Telemetry Pipeline (`include/holocockpit/core/spsc_ring_buffer.hpp`):** Wait-free single-producer single-consumer queue aligned to 128-byte Apple Silicon cache lines (`alignas(128)`) to prevent false sharing between sensor threads and the 3D render loop.
 * **Speed-Adaptive One-Euro Filter (`include/holocockpit/kinematics/one_euro_filter.hpp`):** Dynamically balances low-speed tremor suppression and high-speed responsiveness for 3D pinch, swipe, and depth-push gestures.
 * **3D Perspective & Depth-Encoded HUD Renderer (`include/holocockpit/render/hologram_renderer.hpp`):** Projects 3D spatial vectors, geodesic telemetry rings, and interactive touch nodes onto a 2D viewport without OpenGL, Vulkan, or external GUI dependencies.
 
